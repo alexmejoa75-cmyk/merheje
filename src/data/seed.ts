@@ -16,9 +16,9 @@ export const settings: SiteSettings = {
   address: 'Al. Caiapós, 278 · Barueri · SP · Brasil',
   phone: '+55 11 4195-4499',
   email: 'contato@merheje.com.br',
-  whatsapp: '',
-  salesEmail: 'contato@merheje.com.br',
-  distributorsEmail: 'contato@merheje.com.br',
+  whatsapp: '+54 11 3509-0004', // WhatsApp comercial publicado en merheje.com.ar (Argentina)
+  salesEmail: 'grupomonjessrl@gmail.com',
+  distributorsEmail: 'grupomonjessrl@gmail.com',
   socials: {
     instagram: 'https://www.instagram.com/merheje.oficial/',
     facebook: 'https://www.facebook.com/merheje.oficial/',
@@ -27,6 +27,22 @@ export const settings: SiteSettings = {
   },
   officialSite: 'https://www.merheje.com.br',
   yearsClaim: '75 años',
+  argentina: {
+    company: 'Grupo Monjes S.R.L.',
+    city: 'Ciudad Autónoma de Buenos Aires, Argentina',
+    phone: '11 3509-0004',
+    whatsapp: '+54 11 3509-0004',
+    email: 'grupomonjessrl@gmail.com',
+    website: 'https://www.merheje.com.ar',
+    socials: {
+      instagram: 'https://www.instagram.com/merheje.argentina',
+      facebook: 'https://www.facebook.com/merheje.argentina',
+      youtube: 'https://www.youtube.com/@merhejeargentina',
+      tiktok: 'https://www.tiktok.com/@merhejeargentina',
+      x: 'https://x.com/MerhejeA',
+      linkedin: 'https://www.linkedin.com/company/grupo-monjes-srl/',
+    },
+  },
 };
 
 export const brands: Brand[] = [
@@ -183,7 +199,7 @@ type P = Omit<Product, 'sort' | 'published' | 'market' | 'isNew' | 'isFeatured' 
 };
 const p = (x: P): Product => ({
   isNew: false, isFeatured: false, isBestSeller: false,
-  market: 'Brasil (catálogo oficial). Disponibilidad en Argentina a confirmar con la empresa.',
+  market: 'Catálogo oficial 2024. En Argentina, consultá disponibilidad por WhatsApp o en los puntos de venta.',
   images: [`/products/${x.slug}.webp`],
   ...x,
   sort: ++order,
@@ -344,6 +360,7 @@ export const milestones: Milestone[] = [
 ];
 
 export const distributors: Distributor[] = [
+  { id: 'd-ar', name: 'Grupo Monjes S.R.L. · Merheje Argentina', country: 'Argentina', region: 'Ciudad Autónoma de Buenos Aires', kind: 'Representante comercial', phone: '+54 11 3509-0004', email: 'grupomonjessrl@gmail.com', website: 'https://www.merheje.com.ar', verified: true },
   { id: 'd-br', name: 'Merheje · Casa matriz (Brasil)', country: 'Brasil', region: 'Barueri, SP', kind: 'Fabricante', phone: '+55 11 4195-4499', email: 'contato@merheje.com.br', website: 'https://www.merheje.com.br', verified: true },
 ];
 

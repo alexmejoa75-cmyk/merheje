@@ -4,6 +4,7 @@ export type Socials = {
   tiktok?: string;
   linkedin?: string;
   youtube?: string;
+  x?: string;
 };
 
 export type Brand = {
@@ -116,4 +117,16 @@ export type SiteSettings = {
   socials: Socials;
   officialSite: string;
   yearsClaim: string;
+  /** Representación comercial en Argentina (datos publicados en merheje.com.ar). */
+  argentina: {
+    company: string;
+    city: string;
+    phone: string;
+    whatsapp: string;
+    email: string;
+    website: string;
+    socials: Socials;
+  };
 };
+
+export type Store = { id: string; zone: string; locality: string; address: string };

@@ -3,6 +3,8 @@ import PageHero from '@/components/PageHero';
 import SectionHeading from '@/components/SectionHeading';
 import InquiryForm from '@/components/forms/InquiryForm';
 import { getBrands, getCatalogs, getDistributors, getSettings } from '@/lib/data';
+import { waLink } from '@/lib/site';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Distribuidores y venta mayorista',
@@ -27,7 +29,7 @@ export default async function Distribuidores() {
       </PageHero>
 
       <section className="container-x py-14 md:py-20">
-        <SectionHeading eyebrow="Puntos de contacto" title="Distribuidores y representantes" intro="Solo publicamos contactos confirmados por la empresa. La red de distribuidores por país se agregará cuando la empresa la comparta." />
+        <SectionHeading eyebrow="Puntos de contacto" title="Distribuidores y representantes" intro="Contactos publicados en los sitios oficiales de Merheje en Argentina y Brasil." action={<Link href="/donde-comprar" className="btn btn-ghost shrink-0">Ver puntos de venta en Argentina</Link>} />
         <ul className="grid gap-4 md:grid-cols-2">
           {distributors.map((d) => (
             <li key={d.id} className="rounded-[22px] border border-line bg-white p-6">
@@ -50,7 +52,7 @@ export default async function Distribuidores() {
             <p className="eyebrow text-white/50">Solicitud comercial</p>
             <h2 className="font-display mt-3 text-4xl font-medium leading-tight">Quiero ser distribuidor o revendedor</h2>
             <p className="mt-4 text-white/70">Contanos sobre tu empresa y qué marcas te interesan. El mensaje se envía a {settings.distributorsEmail}.</p>
-            <p className="mt-6 text-sm text-white/60">También podés llamar a la casa matriz: <a href={`tel:${settings.phone.replace(/[^+\d]/g, '')}`} className="underline">{settings.phone}</a></p>
+            <p className="mt-6 text-sm text-white/60">También podés escribir por WhatsApp a <a href={waLink(settings.argentina.whatsapp, 'Hola, quisiera información para distribuir productos Merheje.')} target="_blank" rel="noopener noreferrer" className="underline">{settings.argentina.whatsapp}</a> (Argentina) o llamar a la casa matriz en Brasil: <a href={`tel:${settings.phone.replace(/[^+\d]/g, '')}`} className="underline">{settings.phone}</a>.</p>
           </div>
           <InquiryForm
             tone="dark"

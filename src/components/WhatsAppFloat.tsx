@@ -1,7 +1,7 @@
 import SocialIcon from './SocialIcon';
 import { waLink } from '@/lib/site';
 
-/** Solo se muestra cuando la empresa cargó un número de WhatsApp verificado en el panel. */
+/** Solo se muestra si hay un número de WhatsApp comercial cargado en src/data/seed.ts (settings.whatsapp). */
 export default function WhatsAppFloat({ number }: { number: string }) {
   if (!number) return null;
   return (

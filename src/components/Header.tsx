@@ -14,6 +14,7 @@ const NAV = [
   { href: '/productos', label: 'Productos' },
   { href: '/best-sellers', label: 'Best Sellers' },
   { href: '/novedades', label: 'Novedades' },
+  { href: '/donde-comprar', label: 'Dónde comprar' },
   { href: '/distribuidores', label: 'Distribuidores' },
   { href: '/contacto', label: 'Contacto' },
 ];
@@ -67,7 +68,7 @@ export default function Header({ brands }: { brands: NavBrand[] }) {
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname?.startsWith(href));
 
   return (
-    <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${scrolled || open ? 'border-line bg-white/90 backdrop-blur-md' : 'border-transparent bg-cream/70 backdrop-blur-sm'}`}>
+    <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${scrolled || open ? 'border-line bg-white' : 'border-transparent bg-cream'}`}>
       <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
         Saltar al contenido
       </a>
@@ -126,7 +127,7 @@ export default function Header({ brands }: { brands: NavBrand[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/distribuidores#solicitud" className="btn btn-primary hidden whitespace-nowrap !px-5 !py-2.5 text-sm lg:inline-flex xl:hidden min-[1360px]:inline-flex">
+          <Link href="/distribuidores#solicitud" className="btn btn-primary hidden whitespace-nowrap !px-5 !py-2.5 text-sm lg:inline-flex xl:hidden min-[1440px]:inline-flex">
             Contacto comercial
           </Link>
           <button

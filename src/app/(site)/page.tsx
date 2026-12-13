@@ -35,7 +35,7 @@ export default async function Home() {
           email: settings.email,
           telephone: settings.phone,
           address: { '@type': 'PostalAddress', streetAddress: 'Al. Caiapós, 278', addressLocality: 'Barueri', addressRegion: 'SP', addressCountry: 'BR' },
-          sameAs: Object.values(settings.socials).filter(Boolean),
+          sameAs: [...Object.values(settings.socials), ...Object.values(settings.argentina.socials), settings.argentina.website].filter(Boolean),
           brand: brands.map((b) => ({ '@type': 'Brand', name: b.name, url: abs(`/marcas/${b.slug}`) })),
         }}
       />
@@ -64,7 +64,7 @@ export default async function Home() {
         <div className="container-x">
           <SectionHeading eyebrow="Líneas Merheje" title={<span id="lineas-title">Una línea para cada estilo.</span>} intro="Del uso diario al profesional: Super, Basic, Touch Super, Pro y Teens Super." />
         </div>
-        <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-[max(1.1rem,calc((100vw-1320px)/2+2.5rem))] pb-4">
+        <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4" style={{ paddingInline: 'max(1.1rem, calc((100vw - 1320px) / 2 + 2.5rem))', scrollPaddingInline: 'max(1.1rem, calc((100vw - 1320px) / 2 + 2.5rem))' }}>
           {merhejeLines.map((l) => (
             <Link key={l.slug} href={`/marcas/merheje#${l.slug}`} className="group relative w-[78vw] shrink-0 snap-start overflow-hidden rounded-[26px] sm:w-[360px]" style={{ background: l.color }}>
               <div className="relative aspect-[4/3]">
@@ -173,7 +173,7 @@ export default async function Home() {
             <p className="mt-4 max-w-md text-white/70">Dejanos tus datos y el equipo comercial te contactará con información de catálogo y canales de distribución.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/distribuidores#solicitud" className="btn btn-light">Solicitar información mayorista</Link>
-              <Link href="/contacto" className="btn btn-ghost">Otras consultas</Link>
+              <Link href="/donde-comprar" className="btn btn-ghost">Dónde comprar</Link>
             </div>
           </div>
           <div className="relative min-h-[260px]">

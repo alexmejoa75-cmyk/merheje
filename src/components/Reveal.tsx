@@ -5,7 +5,7 @@ import AnimatedContent from './reactbits/AnimatedContent';
 
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   return (
-    <FadeContent blur duration={0.9} delay={delay} className={className}>
+    <FadeContent duration={0.8} delay={delay} className={className}>
       {children}
     </FadeContent>
   );
