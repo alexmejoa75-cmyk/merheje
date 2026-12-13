@@ -3,6 +3,8 @@
 Next.js 16 (App Router) + TypeScript + Tailwind 4, con GSAP, Lenis y componentes de React Bits.
 Sin base de datos: todo el contenido está en `src/data/seed.ts`.
 
+Vista previa (privada, noindex): proyecto Vercel `merheje-web`, se publica en cada push a `main`.
+
 ## Comandos
 ```bash
 npm install
