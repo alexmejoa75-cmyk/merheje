@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Componentes de React Bits copiados tal cual del repositorio oficial (código de terceros).
+    "src/components/reactbits/**",
   ]),
 ]);
 
