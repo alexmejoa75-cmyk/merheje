@@ -5,10 +5,12 @@ import InquiryForm from '@/components/forms/InquiryForm';
 import SocialLinks from '@/components/SocialLinks';
 import { getSettings } from '@/lib/data';
 import { waLink } from '@/lib/site';
+import { formsEndpoint, PROVINCIAS } from '@/lib/forms';
+
 
 export const metadata: Metadata = {
   title: 'Contacto',
-  description: 'Contactá a Merheje en Argentina por WhatsApp (+54 11 3509-0004) o email, o a la casa matriz en Barueri, São Paulo, Brasil.',
+  description: 'Contactá a Merheje Argentina por WhatsApp (+54 11 3509-0004), email o redes sociales.',
   alternates: { canonical: '/contacto' },
 };
 
@@ -29,32 +31,21 @@ export default async function Contacto() {
             <SocialLinks socials={s.argentina.socials} owner="Merheje Argentina" className="mt-4 text-white" />
             <Link href="/donde-comprar" className="btn btn-light mt-5">Ver puntos de venta</Link>
           </div>
-          <div>
-            <h2 className="font-display text-2xl font-medium">Casa matriz (Brasil)</h2>
-            <p className="mt-2 text-muted">{s.legalName}</p>
-            <address className="mt-1 not-italic text-muted">{s.address}</address>
-          </div>
-          <ul className="space-y-3">
-            <li><span className="block text-xs font-semibold uppercase tracking-[0.16em] text-muted">Teléfono</span><a className="font-display text-xl hover:text-plum" href={`tel:${s.phone.replace(/[^+\d]/g, '')}`}>{s.phone}</a></li>
-            <li><span className="block text-xs font-semibold uppercase tracking-[0.16em] text-muted">Email</span><a className="font-display text-xl hover:text-plum" href={`mailto:${s.email}`}>{s.email}</a></li>
-          </ul>
-          <div>
-            <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-muted">Redes de Merheje Brasil</span>
-            <SocialLinks socials={s.socials} owner="Merheje" className="mt-3 text-plum" />
-          </div>
-          <p className="text-sm text-muted">Para Brasil, el sitio oficial en portugués e inglés es <a href={s.officialSite} target="_blank" rel="noopener noreferrer" className="underline">merheje.com.br ↗</a>.</p>
+          <p className="text-sm text-muted">Si buscás dónde comprar, mirá el <Link href="/donde-comprar" className="font-semibold text-plum underline">listado de puntos de venta</Link>.</p>
         </div>
         <div className="rounded-[26px] border border-line bg-white p-6 md:p-10">
           <h2 className="font-display mb-6 text-2xl font-medium">Envianos tu consulta</h2>
           <InquiryForm
             to={s.argentina.email}
             subject="Consulta desde el sitio"
+            endpoint={formsEndpoint()}
+            submitLabel="Enviar consulta"
             fields={[
               { name: 'tipo', label: 'Tipo de consulta', type: 'select', required: true, options: ['General', 'Comercio / punto de venta', 'Consumidor', 'Producto', 'Prensa'] },
               { name: 'nombre', label: 'Nombre y apellido', required: true, autoComplete: 'name', half: true },
               { name: 'email', label: 'Email', type: 'email', required: true, autoComplete: 'email', half: true },
               { name: 'telefono', label: 'Teléfono', type: 'tel', autoComplete: 'tel', half: true },
-              { name: 'pais', label: 'País', autoComplete: 'country-name', half: true },
+              { name: 'provincia', label: 'Provincia', type: 'select', options: PROVINCIAS, half: true },
               { name: 'mensaje', label: 'Mensaje', type: 'textarea', required: true },
             ]}
           />

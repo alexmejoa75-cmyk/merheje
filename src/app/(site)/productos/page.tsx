@@ -6,7 +6,7 @@ import { getCatalogContext, getCatalogs } from '@/lib/data';
 
 export const metadata: Metadata = {
   title: 'Productos: catálogo completo',
-  description: 'Catálogo completo de Merheje, Unhex, Curvex y Flow: alicates, cortaúñas, pinzas, tijeras, limas, conjuntos, pestañas y medias. Buscá y filtrá por marca, categoría y línea.',
+  description: 'Catálogo digital de Merheje Argentina: alicates para cutículas, alicates profesionales, pinzas depilatorias, cortaúñas, tijeras, pulidores y conjuntos de Merheje, Unhex y Curvex. Buscá y filtrá por marca, categoría y línea.',
   alternates: { canonical: '/productos' },
 };
 
@@ -16,9 +16,9 @@ export default async function Productos() {
     <>
       <PageHero
         crumbs={[{ name: 'Productos', href: '/productos' }]}
-        eyebrow="Catálogo"
-        title="Explorá nuestros productos"
-        intro={<p>{ctx.products.length} productos con sus códigos de referencia, tomados del catálogo oficial 2024. Buscá por nombre, color o código y filtrá por marca, categoría, línea o tipo.</p>}
+        eyebrow="Catálogo digital"
+        title="Catálogo de productos Merheje, Unhex y Curvex"
+        intro={<p>{ctx.products.length} productos con sus códigos de referencia, tomados del catálogo Merheje 2024-25. Buscá por nombre, color o código y filtrá por marca, categoría, línea o tipo.</p>}
       >
         {catalogs[0] && (
           <a href={catalogs[0].url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-7">Descargar el catálogo oficial (PDF) ↗</a>

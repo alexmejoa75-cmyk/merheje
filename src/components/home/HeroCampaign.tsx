@@ -35,7 +35,9 @@ export default function HeroCampaign({ slides, years }: { slides: HeroSlide[]; y
     <section className="relative overflow-hidden" aria-label="Presentación">
       <div className="container-x grid items-center gap-10 pb-16 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-6 lg:pb-24">
         <div className="lg:col-span-5">
-          <p className="eyebrow text-plum">{years} de trayectoria · Hecho en Brasil</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/merheje-1950.svg" alt="Merheje 1950" className="h-9 w-auto md:h-11" />
+          <p className="eyebrow mt-5 text-plum">Merheje Argentina · {years} de trayectoria</p>
           <SplitText
             tag="h1"
             text="Precisión para el cuidado de cada día."
@@ -48,13 +50,13 @@ export default function HeroCampaign({ slides, years }: { slides: HeroSlide[]; y
           />
           <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed text-muted">
             Merheje crea, innova y fabrica accesorios para el cuidado personal: alicates, cortaúñas, pinzas, tijeras y pulidores para
-            hombres y mujeres, bebés, adolescentes y adultos. Cuatro marcas, una misma exigencia: <em className="not-italic text-ink">innovar, innovar, innovar.</em>
+            hombres y mujeres, bebés, adolescentes y adultos. Merheje, Unhex y Curvex: <em className="not-italic text-ink">innovación, calidad y cuidado personal desde 1950.</em>
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Magnet padding={40} magnetStrength={4}>
               <Link href="/marcas" className="btn btn-primary">Descubrí nuestras marcas</Link>
             </Magnet>
-            <Link href="/productos" className="btn btn-ghost">Explorá nuestros productos</Link>
+            <Link href="/productos" className="btn btn-ghost">Ver el catálogo digital</Link>
           </div>
           <Link href="/distribuidores#solicitud" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-plum underline decoration-plum/30 underline-offset-4 hover:decoration-plum">
             Contacto comercial para comercios y distribuidores →

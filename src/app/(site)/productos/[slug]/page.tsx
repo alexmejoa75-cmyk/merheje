@@ -62,7 +62,7 @@ export default async function ProductPage({ params }: PageProps<'/productos/[slu
           mpn: ref,
           category: category?.name,
           brand: { '@type': 'Brand', name: brand.name },
-          manufacturer: { '@type': 'Organization', name: settings.legalName },
+          manufacturer: { '@type': 'Organization', name: 'Merheje' },
           material: product.materials,
           url: abs(`/productos/${product.slug}`),
         }}
@@ -83,9 +83,9 @@ export default async function ProductPage({ params }: PageProps<'/productos/[slu
       <section className="container-x grid gap-10 py-8 md:py-12 lg:grid-cols-2 lg:gap-16">
         <ProductGallery images={product.images} alt={`${product.name} · ${brand.name}`} />
         <div>
-          <Link href={`/marcas/${brand.slug}`} aria-label={`Ver la marca ${brand.name}`}><BrandLogo brand={brand} className="h-8" /></Link>
+          <Link href={`/marcas/${brand.slug}`} aria-label={`Ver la marca ${brand.name}`}><BrandLogo brand={brand} className={brand.slug === 'curvex' ? 'h-14' : 'h-8'} /></Link>
           <div className="mt-5 flex flex-wrap gap-2">
-            {line && <Link href={`/productos?linea=${line.slug}`} className="rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ background: line.color }}>{line.name}</Link>}
+            {line && <Link href={`/productos?linea=${line.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold"><span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: line.color }} />{line.name}</Link>}
             {category && <Link href={`/productos?categoria=${category.slug}`} className="rounded-full border border-line px-3 py-1 text-xs font-semibold">{category.name}</Link>}
             {product.isNew && <span className="rounded-full bg-magenta px-3 py-1 text-xs font-semibold text-white">Lanzamiento</span>}
             {product.isBestSeller && <span className="rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">Más vendido</span>}
@@ -95,13 +95,13 @@ export default async function ProductPage({ params }: PageProps<'/productos/[slu
 
           {product.variants.length > 0 && (
             <div className="mt-8">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Variantes y códigos ({product.variants.length})</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Colores, presentaciones y códigos oficiales ({product.variants.length})</h2>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                 {product.variants.map((v) => (
                   <li key={v.code + v.label} className="flex items-center gap-3 rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm">
                     {v.color && <span aria-hidden className="h-4 w-4 shrink-0 rounded-full border border-black/10" style={{ background: v.color === '#BBBBBB' ? 'conic-gradient(#EE7FB3,#8E6BBE,#4FB6E3,#3DBE9A,#F5D33B,#EE7FB3)' : v.color }} />}
                     <span className="flex-1">{v.label}</span>
-                    <span className="font-mono text-xs text-muted">Ref. {v.code}</span>
+                    <span className="font-mono text-xs text-muted">Cód. {v.code}</span>
                   </li>
                 ))}
               </ul>
@@ -110,7 +110,10 @@ export default async function ProductPage({ params }: PageProps<'/productos/[slu
 
           <div className="mt-8 flex flex-wrap gap-3">
             {wa ? (
-              <a href={waLink(wa, msg)} target="_blank" rel="noopener noreferrer" className="btn text-white" style={{ background: '#1FAF5A' }}>Consultar por WhatsApp</a>
+              <>
+                <a href={waLink(wa, msg)} target="_blank" rel="noopener noreferrer" className="btn text-white" style={{ background: '#1FAF5A' }}>Consultar por WhatsApp</a>
+                <a href={mailLink(settings.salesEmail, `Consulta: ${product.name}${ref ? ` (cód. ${ref})` : ''}`, msg)} className="btn btn-ghost">Consultar por email</a>
+              </>
             ) : (
               <a href={mailLink(brand.email || settings.salesEmail, `Consulta: ${product.name}${ref ? ` (ref. ${ref})` : ''}`, msg)} className="btn text-white" style={{ background: c.primary }}>Consultar por email</a>
             )}

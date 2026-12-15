@@ -54,17 +54,17 @@ export default async function BrandPage({ params }: PageProps<'/marcas/[slug]'>)
             </nav>
             <h1 className="mt-8">
               <span className="sr-only">{brand.name}</span>
-              <BrandLogo brand={brand} className="h-12 md:h-16" />
+              <BrandLogo brand={brand} className={brand.slug === 'curvex' ? 'h-20 md:h-24' : 'h-12 md:h-16'} />
             </h1>
             <p className="font-display mt-6 text-3xl font-medium leading-tight md:text-5xl" style={{ color: c.ink }}>{brand.tagline}</p>
             <p className="mt-5 max-w-xl leading-relaxed text-muted">{brand.summary}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#catalogo" className="btn text-white" style={{ background: c.primary }}>Ver productos ({products.length})</a>
-              <Link href={`/distribuidores?marca=${brand.slug}#solicitud`} className="btn btn-ghost">Contacto comercial</Link>
+              <Link href="/distribuidores#solicitud" className="btn btn-ghost">Consulta comercial</Link>
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-[30px] bg-white">
-            <Image src={brand.heroImage} alt={`${brand.name}: productos`} fill priority sizes="(min-width:1024px) 50vw, 100vw" className={brand.heroImage.startsWith('http') ? 'object-cover' : 'object-contain p-6'} />
+            <Image src={brand.heroImage} alt={`${brand.name}: productos`} fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
             <span className="absolute inset-x-0 bottom-0 h-2" style={{ background: `linear-gradient(90deg, ${c.primary}, ${c.accent})` }} />
           </div>
         </div>
@@ -72,7 +72,7 @@ export default async function BrandPage({ params }: PageProps<'/marcas/[slug]'>)
 
       <section className="container-x grid gap-10 py-16 md:py-24 lg:grid-cols-[1.2fr_1fr]">
         <Reveal>
-          <p className="eyebrow" style={{ color: c.accent === '#FCD609' ? c.primary : c.accent }}>Historia</p>
+          <p className="eyebrow" style={{ color: c.primary }}>Historia</p>
           <h2 className="font-display mt-3 text-3xl font-medium md:text-4xl">Sobre {brand.name}</h2>
           <div className="prose-merheje mt-5">{brand.story.map((s) => <p key={s.slice(0, 20)}>{s}</p>)}</div>
         </Reveal>
@@ -103,13 +103,16 @@ export default async function BrandPage({ params }: PageProps<'/marcas/[slug]'>)
               {lines.map((l) => (
                 <article id={l.slug} key={l.slug} className="scroll-mt-28 overflow-hidden rounded-[22px] border border-line">
                   {l.image && (
-                    <div className="relative aspect-[16/10]" style={{ background: l.color + '22' }}>
-                      <Image src={l.image} alt={`Productos de ${l.name}`} fill sizes="(min-width:1024px) 30vw, 90vw" className="object-contain p-4" />
+                    <div className="relative aspect-[16/10] bg-cream">
+                      <Image src={l.image} alt={`${l.name}`} fill sizes="(min-width:1024px) 30vw, 90vw" className={l.image.startsWith('/lifestyle') ? 'object-cover' : 'object-contain p-4'} />
+                      <span className="absolute inset-x-0 bottom-0 h-1.5" style={{ background: l.color }} />
                     </div>
                   )}
                   <div className="p-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: l.color }}>{l.tagline}</p>
-                    <h3 className="font-display mt-1 text-xl font-medium">{l.name}</h3>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {l.logo && <img src={l.logo} alt="" aria-hidden className="mb-3 h-11 w-auto max-w-[220px] object-contain" />}
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-plum">{l.tagline}</p>
+                    <h3 className="font-display mt-1 text-xl">{l.name}</h3>
                     <p className="mt-2 text-sm text-muted">{l.description}</p>
                     <Link href={`/productos?linea=${l.slug}`} className="mt-4 inline-block text-sm font-semibold underline underline-offset-4">Ver {products.filter((p) => p.lineSlug === l.slug).length} productos</Link>
                   </div>
@@ -125,7 +128,7 @@ export default async function BrandPage({ params }: PageProps<'/marcas/[slug]'>)
           <SectionHeading
             eyebrow={best.length ? 'Best Sellers' : 'Selección'}
             title={best.length ? `Los más vendidos de ${brand.name}` : 'Productos destacados'}
-            intro={best.length ? 'Selección «Merheje Unhex: los más vendidos», tal como la presenta el catálogo oficial 2024. No publicamos un ranking porque la empresa no lo informa.' : 'La empresa no publica datos de ventas para esta marca, por eso mostramos una selección de productos destacados.'}
+            intro={best.length ? 'Selección «Merheje Unhex: los más vendidos», tal como la presenta el catálogo 2024-25. No publicamos un ranking porque la empresa no lo informa.' : 'La empresa no publica datos de ventas para esta marca, por eso mostramos una selección de productos destacados.'}
           />
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
             {highlight.slice(0, 8).map((p) => <ProductCard key={p.slug} product={p} brand={brand} lineName={lineName[p.lineSlug]} />)}

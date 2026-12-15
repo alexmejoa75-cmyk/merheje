@@ -114,8 +114,8 @@ export default function CatalogExplorer({ products, brands, lines, categories, l
           </div>
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted">Mostrar solo</legend>
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={f.novedades} onChange={(e) => set('novedades', e.target.checked)} className="h-4 w-4 accent-[#481f6d]" /> Novedades y lanzamientos</label>
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={f.destacados} onChange={(e) => set('destacados', e.target.checked)} className="h-4 w-4 accent-[#481f6d]" /> Destacados y más vendidos</label>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={f.novedades} onChange={(e) => set('novedades', e.target.checked)} className="h-4 w-4 accent-[#512d6d]" /> Novedades y lanzamientos</label>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={f.destacados} onChange={(e) => set('destacados', e.target.checked)} className="h-4 w-4 accent-[#512d6d]" /> Destacados y más vendidos</label>
           </fieldset>
           <button type="button" onClick={clear} disabled={!active} className="btn btn-ghost w-full disabled:opacity-40">Limpiar filtros{active ? ` (${active})` : ''}</button>
         </div>

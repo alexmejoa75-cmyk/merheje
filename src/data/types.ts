@@ -33,6 +33,7 @@ export type Line = {
   tagline: string;
   description: string;
   color: string;
+  logo?: string;
   image?: string;
   sort: number;
 };
@@ -80,6 +81,7 @@ export type Milestone = {
   year: string;
   title: string;
   text: string;
+  image?: string;
   source: string;
   sort: number;
 };

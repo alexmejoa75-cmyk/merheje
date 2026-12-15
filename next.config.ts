@@ -6,9 +6,6 @@ const nextConfig: NextConfig = {
   turbopack: { rules: { '*.css': { loaders: ['@tailwindcss/turbopack'] } } },
   images: {
     formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      { protocol: 'https', hostname: 'meiasflow.com.br', pathname: '/images/**' },
-    ],
   },
   async headers() {
     const base = [

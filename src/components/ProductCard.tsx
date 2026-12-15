@@ -31,7 +31,7 @@ export default function ProductCard({ product, brand, lineName, priority = false
             {product.name}
           </Link>
         </h3>
-        {product.variants[0] && <p className="mt-auto pt-2 text-xs text-muted">Ref. {product.variants[0].code}{product.variants.length > 1 ? ` · ${product.variants.length} variantes` : ''}</p>}
+        {product.variants[0] && <p className="mt-auto pt-2 text-xs text-muted">Cód. {product.variants[0].code}{product.variants.length > 1 ? ` · ${product.variants.length} variantes` : ''}</p>}
       </div>
     </article>
   );

@@ -19,7 +19,7 @@ const NAV = [
   { href: '/contacto', label: 'Contacto' },
 ];
 
-const merhejeLogo = { name: 'Merheje', logo: '/brand/merheje.svg', colors: { primary: '#481F6D', accent: '', soft: '', ink: '' } };
+const merhejeLogo = { name: 'Merheje', logo: '/brand/merheje.svg', };
 
 export default function Header({ brands }: { brands: NavBrand[] }) {
   const pathname = usePathname();

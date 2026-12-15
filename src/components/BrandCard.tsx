@@ -9,7 +9,7 @@ export default function BrandCard({ brand, productCount }: { brand: Brand; produ
     <SpotlightCard theme="light" spotlightColor={brand.colors.accent} intensity={0.35} className="group !rounded-[26px] !p-0 h-full">
       <div className="flex h-full flex-col">
         <div className="relative aspect-[4/3] overflow-hidden" style={{ background: brand.colors.soft }}>
-          <Image src={brand.heroImage} alt={`${brand.name}: imagen representativa`} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 45vw, 90vw" className="object-contain p-6 transition-transform duration-700 ease-out-expo group-hover:scale-105" />
+          <Image src={brand.heroImage} alt={`${brand.name}: imagen representativa`} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 45vw, 90vw" className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
           <span className="absolute left-0 top-0 h-1.5 w-full" style={{ background: `linear-gradient(90deg, ${brand.colors.primary}, ${brand.colors.accent})` }} />
         </div>
         <div className="flex flex-1 flex-col gap-3 p-6">

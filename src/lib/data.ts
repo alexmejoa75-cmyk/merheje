@@ -11,7 +11,8 @@ const byPublished = <T extends { published?: boolean }>(xs: T[]) => xs.filter((x
 const bySort = <T extends { sort: number }>(xs: T[]) => [...xs].sort((a, b) => a.sort - b.sort);
 
 export const getBrands = cache(async () => bySort(byPublished(seed.brands)));
-export const getLines = cache(async () => bySort(seed.lines));
+const brandOrder = Object.fromEntries(seed.brands.map((b) => [b.slug, b.sort]));
+export const getLines = cache(async () => [...seed.lines].sort((a, b) => (brandOrder[a.brandSlug] ?? 9) - (brandOrder[b.brandSlug] ?? 9) || a.sort - b.sort));
 export const getCategories = cache(async () => bySort(seed.categories));
 export const getProducts = cache(async () => bySort(byPublished(seed.products)));
 export const getNews = cache(async () => [...byPublished(seed.news)].sort((a, b) => b.date.localeCompare(a.date)));

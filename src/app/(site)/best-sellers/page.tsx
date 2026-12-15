@@ -6,7 +6,7 @@ import { getCatalogContext } from '@/lib/data';
 
 export const metadata: Metadata = {
   title: 'Best Sellers y productos destacados',
-  description: 'Los más vendidos de Unhex según el catálogo oficial 2024 y una selección de productos destacados de Merheje, Curvex y Flow.',
+  description: 'Los más vendidos de Unhex según el catálogo 2024-25 y una selección de productos destacados de Merheje y Curvex.',
   alternates: { canonical: '/best-sellers' },
 };
 
@@ -24,7 +24,7 @@ export default async function BestSellers() {
       />
       {best.length > 0 && (
         <section className="container-x py-14 md:py-20">
-          <SectionHeading eyebrow="Catálogo oficial 2024" title="Merheje Unhex: los más vendidos" />
+          <SectionHeading eyebrow="Catálogo 2024-25" title="Merheje Unhex: los más vendidos" />
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
             {best.map((p) => <ProductCard key={p.slug} product={p} brand={brands.find((b) => b.slug === p.brandSlug)} lineName={lineName[p.lineSlug]} />)}
           </div>
