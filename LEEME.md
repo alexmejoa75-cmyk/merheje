@@ -13,7 +13,7 @@ Tipografía: Nunito (alternativa de Google a Omnes indicada en el manual). Color
 - Catálogo Merheje 2024-25 (ES, 12/2024): productos, códigos, presentaciones y fotos (`public/products`).
 - Presentación de productos 2023 (ES-ARG): historia 1950/1981/1993, presencia en América Latina, fotos históricas (`public/history`), ambientaciones (`public/lifestyle`) y fotos de empaques.
 - Logos - todos.pdf y logo Merheje 1950: logos vectoriales originales (`public/brand`, `public/brand/lines`).
-- Panel 75 años: sello oficial sin modificar (`public/brand/75-anos.webp`, `panel-75.webp`).
+- Sello 75 años: sello oficial (`public/brand/75-anos.webp`) con la tilde agregada para que diga "AÑOS" en español, a pedido del cliente.
 - Manual de identidad: colores y tipografías.
 - merheje.com.ar: contacto de Merheje Argentina y 83 puntos de venta.
 

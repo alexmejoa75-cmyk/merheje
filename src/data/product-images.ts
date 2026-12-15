@@ -233,12 +233,6 @@ export const productImages: Record<string, string[]> = {
     "/products/x70-cortaunas.webp",
     "/products/x70-cortaunas-2.webp"
   ],
-  "x120-alicate-unas": [
-    "/products/x120-alicate-unas.webp"
-  ],
-  "x120-cortaunas": [
-    "/products/x120-cortaunas.webp"
-  ],
   "x10-alicate-unas": [
     "/products/x10-alicate-unas.webp",
     "/products/x10-alicate-unas-2.webp"
@@ -251,8 +245,4 @@ export const productImages: Record<string, string[]> = {
     "/products/curvex-modelador-pestanas.webp",
     "/products/curvex-modelador-pestanas-2.webp"
   ],
-  "curvex-pestanas-postizas": [
-    "/products/curvex-pestanas-postizas.webp",
-    "/products/curvex-pestanas-postizas-2.webp"
-  ]
 };

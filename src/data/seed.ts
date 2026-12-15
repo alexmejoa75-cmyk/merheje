@@ -85,7 +85,7 @@ export const brands: Brand[] = [
       'Cortaúñas, alicates y tijeras. Una línea de cuidado personal reconocida por su tradición y calidad desde 1950, que se volvió sinónimo de categoría en Brasil.',
     story: [
       'Unhex es una línea de productos de cuidado personal reconocida por su tradición y calidad desde 1950. Siendo reconocida por la tradición y calidad, la línea Unhex se volvió sinónimo de categoría en Brasil.',
-      'La selección Merheje Unhex reúne los productos más vendidos de la marca, según el catálogo oficial. A ella se suman Unhex Baby & Kids, pensada para la seguridad de los más pequeños; Unhex Sport, con estuches de viaje; y la Línea X (X·70, X·120 Premium y X·10), con diseños ergonómicos y materiales exclusivos.',
+      'La selección Merheje Unhex reúne los productos más vendidos de la marca, según el catálogo oficial. A ella se suman Unhex Baby & Kids, pensada para la seguridad de los más pequeños; Unhex Sport, con estuches de viaje; y la Línea X (X·70 y X·10), con diseños ergonómicos y materiales exclusivos.',
     ],
     audience: 'Toda la familia: adultos, bebés y niños, viajeros y deportistas.',
     differentiators: [
@@ -106,13 +106,13 @@ export const brands: Brand[] = [
     name: 'Curvex',
     tagline: 'Brilla con estilo.',
     summary:
-      'Accesorios para los ojos con un estilo retro-moderno: modeladores de pestañas y pestañas postizas en empaques coloridos y atractivos.',
+      'Accesorios para los ojos con un estilo retro-moderno: modeladores de pestañas en empaques coloridos y atractivos.',
     story: [
       'Curvex propone accesorios para los ojos con un estilo retro-moderno. Sus empaques son coloridos y atractivos en el punto de venta.',
-      'El catálogo 2024-25 incluye modeladores de pestañas con repuesto gratis y pestañas postizas en cinco modelos, que vienen en un estuche exclusivo para conservarlas después de su uso.',
+      'El catálogo 2024-25 incluye modeladores de pestañas con repuesto gratis, con mango negro o rosa.',
     ],
     audience: 'Público que busca accesorios de maquillaje para ojos con una estética pop.',
-    differentiators: ['Modelador de pestañas con repuesto gratis', 'Pestañas postizas con estuche exclusivo', 'Estética retro-moderna'],
+    differentiators: ['Modelador de pestañas con repuesto gratis', 'Estética retro-moderna'],
     colors: { primary: '#DA1884', accent: '#512D6D', soft: '#FDEEF6', ink: '#1A1A1A' },
     logo: '/brand/curvex.svg',
     heroImage: '/lifestyle/curvex.webp',
@@ -133,7 +133,6 @@ export const lines: Line[] = [
   { slug: 'baby-kids', brandSlug: 'unhex', name: 'Unhex Baby & Kids', tagline: 'Seguridad para los pequeños', description: 'Productos ideales para la seguridad de los bebés, con tamaños y formas pensados para sus uñas frágiles.', color: '#5BC2E7', logo: '/brand/lines/baby-kids.svg', image: '/lifestyle/baby-kids.webp', sort: 3 },
   { slug: 'sport', brandSlug: 'unhex', name: 'Unhex Sport', tagline: 'Perfectos para su viaje', description: 'Estuches higiénicos y compactos con mosquetón, para llevar los cortaúñas en la mochila, la cartera o la maleta.', color: '#D5652C', logo: '/brand/lines/sport.svg', image: '/lifestyle/sport.webp', sort: 4 },
   { slug: 'x70', brandSlug: 'unhex', name: 'Unhex X-70', tagline: 'Ergo Max: ergonomía, comodidad, control', description: 'Alicate y cortaúñas con ergonomía Ergo Max, diseño exclusivo y mango con agarre.', color: '#D5652C', logo: '/brand/lines/x70.webp', image: '/products/x70-alicate-unas-2.webp', sort: 5 },
-  { slug: 'x120', brandSlug: 'unhex', name: 'Unhex X-120 Premium', tagline: 'Materiales X·Poly', description: 'Alicate y cortaúñas premium con materiales exclusivos X·Poly y mix de materiales premium.', color: '#CC2229', logo: '/brand/lines/x120.svg', image: '/products/x120-alicate-unas.webp', sort: 6 },
   { slug: 'x10', brandSlug: 'unhex', name: 'Unhex X-10', tagline: 'Resorte interior X·Spring', description: 'Alicate con mango texturizado y resorte interior, y cortaúñas de formato innovador con 3 posiciones de corte.', color: '#95C14E', logo: '/brand/lines/x10.svg', image: '/products/x10-alicate-unas-2.webp', sort: 7 },
   { slug: 'curvex', brandSlug: 'curvex', name: 'Curvex', tagline: 'Brilla con estilo', description: 'Accesorios para los ojos con estilo retro-moderno.', color: '#DA1884', logo: '/brand/curvex.svg', image: '/lifestyle/curvex.webp', sort: 1 },
 ];
@@ -257,14 +256,11 @@ export const products: Product[] = [
   // ───────── Unhex Línea X
   p({ slug: 'x70-alicate-unas', name: 'Alicate para uñas Unhex X·70', brandSlug: 'unhex', lineSlug: 'x70', categorySlug: 'alicates-unas', type: 'Alicate', description: 'Alicate con ergonomía Ergo Max: ergonomía, comodidad y control, con cabo con agarre.', features: ['Ergo Max', 'Cabo con agarre', 'Acero inoxidable', 'Esterilizable (máx. 125 °C)'], materials: INOX, packaging: 'Blíster · caja de 1 docena', variants: [v('Verde limón', '01010047', C.verdeLimon), v('Amarillo', '01010048', C.amarillo), v('Naranja', '01010049', C.naranja), v('Verde', '01010050', C.verde), v('Surtido', '50050206', C.mix)], isFeatured: true, source: `${CAT}, p. 24` }),
   p({ slug: 'x70-cortaunas', name: 'Cortaúñas Unhex X·70', brandSlug: 'unhex', lineSlug: 'x70', categorySlug: 'cortaunas', type: 'Cortaúñas', description: 'Cortaúñas con ergonomía Ergo Max y cabo con agarre.', features: ['Ergo Max', 'Cabo con agarre', 'Acero inoxidable', 'Esterilizable (máx. 125 °C)'], materials: INOX, packaging: 'Blíster · caja de 1 docena', variants: [v('Verde limón', '01010053', C.verdeLimon), v('Amarillo', '01010054', C.amarillo), v('Naranja', '01010055', C.naranja), v('Verde', '01010056', C.verde), v('Surtido', '50050207', C.mix)], source: `${CAT}, p. 24` }),
-  p({ slug: 'x120-alicate-unas', name: 'Alicate para uñas Unhex X·120 Premium', brandSlug: 'unhex', lineSlug: 'x120', categorySlug: 'alicates-unas', type: 'Alicate', description: 'Alicate premium con materiales exclusivos X·Poly y mix de materiales premium.', features: ['X·Poly: materiales exclusivos', 'Mix de materiales premium', 'Acero inoxidable', 'Esterilizable (máx. 125 °C)'], materials: 'X·Poly · acero inoxidable', packaging: 'Blíster · caja de 1 docena', variants: [v('Rojo', '01010059', C.rojo), v('Azul', '01010060', C.azul), v('Surtido', '50050208', C.mix)], isFeatured: true, source: `${CAT}, p. 25` }),
-  p({ slug: 'x120-cortaunas', name: 'Cortaúñas Unhex X·120 Premium', brandSlug: 'unhex', lineSlug: 'x120', categorySlug: 'cortaunas', type: 'Cortaúñas', description: 'Cortaúñas premium con materiales exclusivos X·Poly.', features: ['X·Poly: materiales exclusivos', 'Mix de materiales premium', 'Acero inoxidable', 'Esterilizable (máx. 125 °C)'], materials: 'X·Poly · acero inoxidable', packaging: 'Blíster · caja de 1 docena', variants: [v('Rojo', '01010065', C.rojo), v('Azul', '01010066', C.azul), v('Surtido', '50050209', C.mix)], source: `${CAT}, p. 25` }),
   p({ slug: 'x10-alicate-unas', name: 'Alicate para uñas Unhex X·10', brandSlug: 'unhex', lineSlug: 'x10', categorySlug: 'alicates-unas', type: 'Alicate', description: 'Alicate con resorte interior X·Spring.', features: ['X·Spring: resorte interior', 'Mango texturizado', 'Acero inoxidable', 'Esterilizable (máx. 125 °C)'], materials: INOX, packaging: 'Blíster · caja de 1 docena', variants: [v('Negro', '01010074', C.negro)], source: `${CAT}, p. 26` }),
   p({ slug: 'x10-cortaunas', name: 'Cortaúñas Unhex X·10', brandSlug: 'unhex', lineSlug: 'x10', categorySlug: 'cortaunas', type: 'Cortaúñas', description: 'Cortaúñas de formato innovador con 3 posiciones de corte.', features: ['Formato innovador', '3 posiciones de corte (325°, 0°, 35°)', 'Acero inoxidable', 'Esterilizable (máx. 125 °C)'], materials: INOX, packaging: 'Blíster · caja de 1 docena', variants: [v('Negro', '01010075', C.negro)], source: `${CAT}, p. 26` }),
 
   // ───────── Curvex
   p({ slug: 'curvex-modelador-pestanas', name: 'Modelador de pestañas Curvex', brandSlug: 'curvex', lineSlug: 'curvex', categorySlug: 'pestanas', type: 'Modelador', description: 'Modelador de pestañas con repuesto gratis, en empaque de estilo retro-moderno.', features: ['Repuesto incluido', 'Mango negro o rosa'], packaging: 'Blíster · caja de 1 docena', variants: [v('Pink', '50050160', C.pink), v('Negro', '50050161', C.negro)], isFeatured: true, source: `${CAT}, p. 27` }),
-  p({ slug: 'curvex-pestanas-postizas', name: 'Pestañas postizas Curvex', brandSlug: 'curvex', lineSlug: 'curvex', categorySlug: 'pestanas', type: 'Pestañas', description: 'Pestañas postizas en cinco modelos. Vienen en un estuche exclusivo para conservarlas después de su uso.', features: ['Estuche exclusivo', '5 modelos'], packaging: 'Estuche · caja de ½ docena', variants: [v('Largos', '50050155'), v('Cortos', '50050156'), v('Llenos', '50050157'), v('Delgados', '50050158'), v('Volumen', '50050159')], source: `${CAT}, p. 27` }),
 
 ];
 
